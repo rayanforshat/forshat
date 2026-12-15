@@ -16,6 +16,129 @@
     </div>
 </section>
 
+<!-- Filters Section -->
+<section class="filters-section">
+    <div class="container">
+        <!-- Search Bar -->
+        <div class="search-container">
+            <div class="search-box">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    class="search-input" 
+                    placeholder="ابحث عن الخدمة أو العرض..." 
+                    value="{{ search_query }}"
+                >
+                <button class="search-clear" id="clearSearch" style="display: {% if search_query %}flex{% else %}none{% endif %};">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Categories Filter -->
+        <div class="categories-filter">
+            <div class="categories-wrapper">
+                <button class="category-btn {% if not active_category or active_category == 'all' %}active{% endif %}" data-category="all">
+                    <span class="category-icon">🎯</span>
+                    <span class="category-name">الكل</span>
+                </button>
+                {% for cat in categories %}
+                <button class="category-btn {% if active_category == cat.slug %}active{% endif %}" data-category="{{ cat.slug }}">
+                    <span class="category-icon">{{ cat.icon }}</span>
+                    <span class="category-name">{{ cat.name }}</span>
+                </button>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Filter Info & Sort -->
+        <div class="filter-controls">
+
+            
+            <div class="sort-dropdown">
+                <label for="sortSelect">الترتيب:</label>
+                <select id="sortSelect" class="sort-select">
+                    <option value="default" {% if sort_by == 'default' %}selected{% endif %}>الافتراضي</option>
+                    <option value="newest" {% if sort_by == 'newest' %}selected{% endif %}>الأحدث</option>
+                    <option value="popular" {% if sort_by == 'popular' %}selected{% endif %}>الأكثر طلباً</option>
+                    <option value="price_low" {% if sort_by == 'price_low' %}selected{% endif %}>السعر: من الأقل للأعلى</option>
+                    <option value="price_high" {% if sort_by == 'price_high' %}selected{% endif %}>السعر: من الأعلى للأقل</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Grid -->
+<section class="services-section">
+    <div class="container">
+        <!-- Loading Spinner -->
+        <div class="loading-spinner" id="loadingSpinner" style="display: none;">
+            <div class="spinner"></div>
+            <p>جارٍ التحميل...</p>
+        </div>
+
+        <!-- Services Table -->
+        <div class="services-table-wrapper" id="servicesGrid">
+            <table class="services-table" {% if not offers %}style="display: none;"{% endif %}>
+                <thead>
+                    <tr>
+                        <th class="col-number">#</th>
+                        <th class="col-name">اسم الخدمة</th>
+                        <th class="col-category">التصنيف</th>
+                        <th class="col-price">السعر</th>
+                        <th class="col-action">الحجز</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for offer in offers %}
+                    <tr class="service-row" data-category="{{ offer.category_slug }}">
+                        <td class="col-number">{{ forloop.counter }}</td>
+                        <td class="col-name">
+                            <div class="service-name-wrapper">
+                                <h3 class="service-name">{{ offer.name }}</h3>
+                                <p class="service-desc"></p>
+                            </div>
+                        </td>
+                        <td class="col-category">
+                            <span class="category-badge {{ offer.category_slug }}">{{ offer.category_icon }} {{ offer.category_name }}</span>
+                        </td>
+                        <td class="col-price">
+                            {% if offer.price %}
+                            <span class="price-value">{{ offer.price }} ر.س</span>
+                            {% if offer.has_discount %}<small class="price-old">{{ offer.old_price }} ر.س</small>{% endif %}
+                            {% else %}
+                            <span class="price-free">مجاناً</span>
+                            {% endif %}
+                        </td>
+                        <td class="col-action">
+                            <button class="btn-book-table" onclick="bookService('{{ offer.name|escapejs }}')">
+                                احجز الآن
+                            </button>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <!-- No Results Message -->
+            <div class="no-results-table" id="noResults" style="display: {% if offers %}none{% else %}block{% endif %};">
+                <svg width="100" height="100" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <h3>لا توجد نتائج</h3>
+                <p>لم نتمكن من العثور على أي خدمات تطابق بحثك. جرب استخدام كلمات مختلفة أو تصفح جميع الخدمات.</p>
+                <button class="btn-reset-filters" onclick="resetFilters()">إعادة تعيين الفلاتر</button>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- CTA Section -->
 <section class="cta-section">
     <div class="container">
@@ -39,4 +162,8 @@
         </div>
     </div>
 </section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/services.js' %}"></script>
 {% endblock %}
