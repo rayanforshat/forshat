@@ -308,6 +308,7 @@ function resetFilters() {
 function bookService(serviceName) {
     const message = encodeURIComponent(`مرحباً، أود حجز موعد لـ: ${serviceName}`);
     const whatsappURL = `https://wa.me/966547199970?text=${message}`;
+    if (typeof trackContactConversion === 'function') trackContactConversion();
     window.open(whatsappURL, '_blank');
 }
 
