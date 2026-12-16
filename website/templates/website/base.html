@@ -2,6 +2,32 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+    <!-- Google tag (gtag.js) - Google Ads -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17110487101"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'AW-17110487101');
+
+      // تتبع ضغطات الواتساب والاتصال كإحالة ناجحة في إعلانات جوجل
+      function trackContactConversion() {
+        gtag('event', 'conversion', {
+          'send_to': 'AW-17110487101/NSFTCOqW680dEL2g9d4_',
+          'value': 1.0,
+          'currency': 'SAR',
+          'transport_type': 'beacon'
+        });
+      }
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href]');
+        if (!a) return;
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('wa.me') !== -1 || href.indexOf('tel:') === 0) {
+          trackContactConversion();
+        }
+      }, true);
+    </script>
     <link rel="icon" type="image/png" href="{% static 'img/logo.png' %}">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
