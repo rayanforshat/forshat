@@ -603,6 +603,14 @@ async function submitBooking() {
         const data = await res.json();
 
         if (data.ok) {
+            if (typeof gtag === 'function') {
+                gtag('event', 'conversion', {
+                    'send_to': 'AW-17110487101/vgP6CPPV780dEL2g9d4_',
+                    'value': 1.0,
+                    'currency': 'SAR',
+                    'transaction_id': String(data.booking_id || '')
+                });
+            }
             showSuccess(data, fullName);
         } else {
             alert(data.error || 'حدث خطأ، يرجى المحاولة مرة أخرى');
